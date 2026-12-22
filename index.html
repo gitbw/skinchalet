@@ -3,44 +3,76 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe6">
   <title>Skin Chalet | UltraClear recovery checklist</title>
   <style>
-    :root { color-scheme: light; font: 100%/1.55 system-ui, sans-serif; color: #252c27; background: #f5f6f1; }
+    :root {
+      color-scheme: light;
+      font: 100%/1.55 system-ui, sans-serif;
+      --ink: #35271f;
+      --muted: #685447;
+      --accent: #624538;
+      --line: #dfd1c2;
+      --paper: #fffaf3;
+      --sand: #f5efe6;
+      color: var(--ink);
+      background: var(--sand);
+    }
     * { box-sizing: border-box; }
     body { margin: 0; }
-    main { max-width: 46rem; margin: auto; padding: 1.25rem; }
-    header, section { margin-block: 1rem; }
-    section { padding: 1.25rem; background: white; border: 1px solid #d5ddd3; border-radius: .75rem; }
+    main { max-width: 46rem; margin: auto; padding: 0 clamp(.85rem, 4vw, 1.5rem) 1.5rem; }
+    header { padding: 1rem 0 .65rem; }
+    section { margin-block: .8rem; padding: clamp(.85rem, 4vw, 1.5rem); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
     h1, h2, h3, p { margin-block: 0 .65rem; }
-    h1 { font-size: clamp(1.8rem, 6vw, 2.5rem); line-height: 1.15; }
-    a { color: #235737; }
-    .eyebrow { font-weight: 700; color: #235737; }
+    h1, h2 { font: 400 1.65rem/1.15 Georgia, serif; }
+    h1 { font-size: clamp(1.85rem, 6vw, 2.8rem); margin-bottom: .25rem; }
+    h3 { font-size: 1.05rem; }
+    a { color: var(--accent); }
+    .eyebrow { margin-bottom: .25rem; font-size: .75rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .tabs {
+      position: sticky; top: 0; z-index: 1; display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .2rem; padding: .35rem 0;
+      background: var(--sand); border-bottom: 1px solid var(--line);
+    }
+    .tabs button { border: 0; border-radius: .65rem; background: transparent; font-weight: 600; }
+    .tabs button[aria-current], .primary { background: var(--accent); color: white; border-color: var(--accent); }
+    .intro, footer { color: var(--muted); font-size: .9rem; }
+    .intro { margin: 0; }
+    footer { padding: .5rem .15rem 0; }
+    details summary { width: fit-content; cursor: pointer; font-weight: 600; color: var(--accent); }
     .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; margin-block: .75rem; }
     .controls label, .soak-count { display: grid; gap: .25rem; font-weight: 600; }
+    .day-nav { display: grid; grid-template-columns: 2.75rem minmax(0, 12rem) 2.75rem; gap: .5rem; }
+    .day-nav label { min-width: 0; font-size: .85rem; }
+    .day-nav input { width: 100%; min-width: 0; }
     input, select, button { font: inherit; }
     input:not([type=checkbox]), select, button {
-      min-height: 2.75rem; padding: .35rem .6rem; color: inherit; background: white;
-      border: 1px solid #849182; border-radius: .4rem;
+      min-height: 2.75rem; padding: .35rem .65rem; color: inherit; background: var(--paper);
+      border: 1px solid #9b8171; border-radius: .55rem;
     }
     button { cursor: pointer; }
+    button.primary { background: var(--accent); color: white; }
     button:disabled { opacity: .55; cursor: default; }
-    :focus-visible { outline: 3px solid #235737; outline-offset: 3px; }
-    .note { font-size: .95rem; color: #465349; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .note { font-size: .9rem; color: var(--muted); }
     .soak-count { justify-items: start; margin-bottom: .75rem; }
     [hidden] { display: none !important; }
     #tasks { list-style: none; padding: 0; margin: .5rem 0 0; }
-    #tasks li { border-top: 1px solid #d5ddd3; }
-    #tasks label { display: flex; align-items: start; gap: .7rem; padding: .65rem 0; cursor: pointer; }
-    #tasks input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: #235737; }
-    #tasks time { display: block; font-weight: 700; color: #235737; }
+    #tasks li { border-top: 1px solid var(--line); }
+    #tasks label { display: flex; align-items: start; gap: .7rem; min-height: 2.75rem; padding: .65rem 0; cursor: pointer; }
+    #tasks input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--accent); }
+    #tasks time { display: block; font-weight: 700; color: var(--accent); }
     #supplies table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
-    #supplies th, #supplies td { padding: .55rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d5ddd3; }
-    #supplies thead { background: #f5f6f1; }
+    #supplies th, #supplies td { padding: .55rem .5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    #supplies thead { background: var(--sand); }
     #supplies tbody th { width: 30%; }
     #supplies ul { margin-block: .35rem .8rem; padding-inline-start: 1.25rem; }
-    .photo { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #d5ddd3; }
+    #photo-status:empty { display: none; }
+    #daily-photo:not([hidden]) { margin-top: 1rem; }
     .recovery-photo { display: block; max-width: min(100%, 22rem); max-height: 24rem; border-radius: .4rem; }
-    #report-preview article { margin-block: 1rem; border-top: 1px solid #d5ddd3; padding-top: .75rem; }
+    #report-preview { padding-top: 1rem; }
+    #report-preview article { margin-block: 1rem; border-top: 1px solid var(--line); padding-top: .75rem; }
     @media print {
       :root { color: black; background: white; }
       main { max-width: none; padding: 0; }
@@ -54,10 +86,16 @@
 <main id="tracker">
   <header>
     <p class="eyebrow">Skin Chalet</p>
-    <h1>UltraClear recovery checklist</h1>
-    <p>Get ready for your UltraClear appointment, then use the daily checklist to track your recovery. Set the procedure date below to match your appointment.</p>
-    <p class="note">Questions or concerns? Call or text Chloe at <a href="tel:+19704390091">970-439-0091</a>.</p>
+    <h1>UltraClear Recovery</h1>
+    <p class="intro">Your guide from appointment prep through recovery.</p>
   </header>
+  <nav class="tabs" aria-label="Recovery guide" hidden>
+    <button type="button" data-panel="supplies" aria-controls="supplies">Prep</button>
+    <button type="button" data-panel="daily-care" aria-controls="daily-care">Daily Care</button>
+    <button type="button" data-panel="summary" aria-controls="summary">Summary</button>
+  </nav>
+  <p class="note" id="storage-note" role="status" hidden>Browser storage is unavailable. Changes can be lost when you reload or close this page.</p>
+  <noscript><p>Enable JavaScript to use Daily Care and save your checks.</p></noscript>
 
   <section id="supplies" aria-labelledby="supplies-title">
     <h2 id="supplies-title">What to have ready</h2>
@@ -80,25 +118,32 @@
       <li><strong>2 hours before:</strong> Do not eat. Liquids are okay.</li>
       <li><strong>At your appointment:</strong> Wear a button-down shirt and glasses instead of contacts.</li>
     </ul>
+    <button id="prep-settings" type="button" hidden>Set your procedure date</button>
   </section>
 
-  <section aria-labelledby="calendar-title">
-    <h2 id="calendar-title">Recovery calendar</h2>
-    <div class="controls">
-      <label>Procedure date <input id="start" type="date" required></label>
-      <label>Wake time <input id="wake" type="time" required></label>
-      <label>Bedtime <input id="bed" type="time" required></label>
-    </div>
-    <p class="note">Times are estimates spread between waking up and one hour before bed. Your dates and checks are saved in this browser.</p>
-    <p class="note" id="hours-note" role="status" hidden>Enter a wake time and bedtime on the same day, more than one hour apart. The checklist is still available without suggested times.</p>
-    <p class="note" id="storage-note" role="status" hidden>Browser storage is unavailable. Changes can be lost when you reload or close this page.</p>
-
-    <div class="controls">
-      <button id="previous" type="button">Previous day</button>
+  <section id="daily-care" aria-labelledby="day-title" hidden>
+    <h2 id="day-title" aria-live="polite"></h2>
+    <div class="controls day-nav">
+      <button id="previous" type="button" aria-label="Previous day">←</button>
       <label>Checklist date <input id="view-date" type="date" required></label>
-      <button id="next" type="button">Next day</button>
+      <button id="next" type="button" aria-label="Next day">→</button>
     </div>
-    <h3 id="day-title" aria-live="polite"></h3>
+    <details id="care-settings">
+      <summary>Schedule settings</summary>
+      <div class="controls">
+        <label>Procedure date <input id="start" type="date" required></label>
+        <label>Wake time <input id="wake" type="time" required></label>
+        <label>Bedtime <input id="bed" type="time" required></label>
+      </div>
+      <p class="note">The procedure date starts at today on first use. Suggested times run from wake time to one hour before bed. Changes and checks are saved in this browser.</p>
+    </details>
+    <div class="controls">
+      <button class="primary" id="choose-photo" type="button">Take or choose photo</button>
+      <input id="photo-input" type="file" accept="image/*" hidden>
+      <button id="remove-photo" type="button" hidden>Remove photo</button>
+    </div>
+    <p class="note" id="photo-status" role="status"></p>
+    <p class="note" id="hours-note" role="status" hidden>Enter a wake time and bedtime on the same day, more than one hour apart. The checklist is still available without suggested times.</p>
     <p id="day-guidance"></p>
     <label id="soak-setting" class="soak-count" hidden>Day 1 soak sessions
       <select id="soak-count">
@@ -109,33 +154,27 @@
     </label>
     <p class="note" id="progress" role="status"></p>
     <ul id="tasks"></ul>
-    <div class="photo">
-      <h3>Daily photo</h3>
-      <p class="note">Save one photo for this day. Photos stay in this browser and aren’t uploaded.</p>
-      <img class="recovery-photo" id="daily-photo" alt="Saved recovery photo for this day" hidden>
-      <div class="controls">
-        <button id="choose-photo" type="button">Take or choose photo</button>
-        <input id="photo-input" type="file" accept="image/*" hidden>
-        <button id="remove-photo" type="button" hidden>Remove photo</button>
-      </div>
-      <p class="note" id="photo-status" role="status"></p>
-    </div>
-    <noscript>Enable JavaScript to use the recovery calendar and save your checks.</noscript>
+    <img class="recovery-photo" id="daily-photo" alt="Saved recovery photo for this day" hidden>
+    <p class="note">Your daily photo stays in this browser and isn’t uploaded.</p>
   </section>
 
-  <section aria-labelledby="report-title">
-    <h2 id="report-title">Recovery report</h2>
+  <section id="summary" aria-labelledby="report-title" hidden>
+    <h2 id="report-title">Recovery summary</h2>
     <p>Review the days you logged, choose any photos to include, then print or save the report as a PDF to attach to an email.</p>
-    <button type="button" id="open-report">Preview recovery report</button>
+    <button class="primary" type="button" id="open-report">Preview recovery report</button>
     <p class="note" id="report-status" role="status"></p>
   </section>
+  <footer>
+    <p>Questions about your care? Call or text Chloe at <a href="tel:+19704390091">970-439-0091</a>.</p>
+    <p>Independent prototype for Skin Chalet.</p>
+  </footer>
 </main>
 <main id="report-preview" hidden>
   <h1>UltraClear recovery report</h1>
   <p id="report-period"></p>
   <div class="controls screen-only">
-    <button type="button" id="close-report">Back to checklist</button>
-    <button type="button" id="print-report">Print / Save as PDF</button>
+    <button type="button" id="close-report">Back to summary</button>
+    <button class="primary" type="button" id="print-report">Print / Save as PDF</button>
   </div>
   <p class="note screen-only">Photos are excluded unless you select them below. In the print dialog, choose Save as PDF to attach the report to an email.</p>
   <div id="report-days"></div>
@@ -176,6 +215,27 @@
   } catch {
     storageNote.hidden = false;
   }
+
+  const tabs = document.querySelector(".tabs");
+  const tabButtons = [...tabs.querySelectorAll("button")];
+  const prepSettings = document.querySelector("#prep-settings");
+  function showPanel(panelId) {
+    for (const button of tabButtons) {
+      const active = button.dataset.panel === panelId;
+      document.getElementById(button.dataset.panel).hidden = !active;
+      if (active) button.setAttribute("aria-current", "true");
+      else button.removeAttribute("aria-current");
+    }
+    window.scrollTo(0, 0);
+  }
+  for (const button of tabButtons) {
+    button.addEventListener("click", () => showPanel(button.dataset.panel));
+  }
+  prepSettings.addEventListener("click", () => {
+    showPanel("daily-care");
+    document.querySelector("#care-settings").open = true;
+    startInput.focus();
+  });
 
   function save() {
     try {
@@ -536,6 +596,9 @@
   dateInput.min = settings.start;
   dateInput.value = today < settings.start ? settings.start : today;
   let shownDate = dateInput.value;
+  tabs.hidden = false;
+  prepSettings.hidden = false;
+  showPanel(today < settings.start ? "supplies" : "daily-care");
   save();
   render();
   showDailyPhoto();

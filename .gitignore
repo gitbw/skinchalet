@@ -1,0 +1,19 @@
+# Keep source and recovery photos out of the repository.
+*.[jJ][pP][gG]
+*.[jJ][pP][eE][gG]
+*.[pP][nN][gG]
+*.[gG][iI][fF]
+*.[wW][eE][bB][pP]
+*.[hH][eE][iI][cC]
+*.[hH][eE][iI][fF]
+*.[aA][vV][iI][fF]
+*.[sS][vV][gG]
+*.[tT][iI][fF]
+*.[tT][iI][fF][fF]
+*.[bB][mM][pP]
+*.[iI][cC][oO]
+*.[dD][nN][gG]
+
+# Local source documents and exported reports.
+[rR][oO][uU][tT][tT][lL][aA][bB][sS]*.[dD][oO][cC][xX]
+*.[pP][dD][fF]

@@ -33,6 +33,10 @@
     #tasks label { display: flex; align-items: start; gap: .7rem; padding: .65rem 0; cursor: pointer; }
     #tasks input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: #235737; }
     #tasks time { display: block; font-weight: 700; color: #235737; }
+    #supplies table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
+    #supplies th, #supplies td { padding: .55rem .6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d5ddd3; }
+    #supplies thead { background: #f5f6f1; }
+    #supplies tbody th { width: 30%; }
     #supplies ul { margin-block: .35rem .8rem; padding-inline-start: 1.25rem; }
     .photo { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #d5ddd3; }
     .recovery-photo { display: block; max-width: min(100%, 22rem); max-height: 24rem; border-radius: .4rem; }
@@ -51,20 +55,31 @@
   <header>
     <p class="eyebrow">Skin Chalet</p>
     <h1>UltraClear recovery checklist</h1>
-    <p>See what to do each day after your laser treatment and check off tasks as you go. The procedure date starts at today on first use; change it to match your appointment.</p>
-    <p class="note">This checklist is based on the <a href="ultraclear-laser-instructions.txt">Skin Chalet handout</a>. Follow any instructions your clinician gave you for your treatment.</p>
+    <p>Get ready for your UltraClear appointment, then use the daily checklist to track your recovery. Set the procedure date below to match your appointment.</p>
+    <p class="note">Questions or concerns? Call or text Chloe at <a href="tel:+19704390091">970-439-0091</a>.</p>
   </header>
 
   <section id="supplies" aria-labelledby="supplies-title">
     <h2 id="supplies-title">What to have ready</h2>
+    <table aria-labelledby="supplies-title">
+      <thead><tr><th scope="col">For</th><th scope="col">What to have</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Appointment</th><td>Button-down shirt and glasses instead of contacts.</td></tr>
+        <tr><th scope="row">Vinegar soaks</th><td>Distilled white vinegar, purified or distilled water, and the cotton pads provided by Skin Chalet.</td></tr>
+        <tr><th scope="row">Skincare kit</th><td>ALASTIN Nectar, Ultra Calm Cleansing Cream, Soothe &amp; Protect Recovery Balm, Light Nourishing Moisturizer, and SilkShield SPF. Another mineral SPF is also an option for days 4–6.</td></tr>
+        <tr><th scope="row">Rest and sun protection</th><td>Clean towel or pillowcase, 2–3 pillows, and a hat.</td></tr>
+        <tr><th scope="row">As needed</th><td>Extra Strength Tylenol and Benadryl, Claritin, or Zyrtec.</td></tr>
+        <tr><th scope="row">Supplements</th><td>Foundations Vitamins (optional before treatment); SunPowder after finishing Foundations Vitamins.</td></tr>
+      </tbody>
+    </table>
+    <h3>Before your appointment</h3>
     <ul>
-      <li>Distilled white vinegar, purified or distilled water, and cotton pads supplied by Skin Chalet.</li>
-      <li>ALASTIN Ultra Calm Cleansing Cream, Nectar, Soothe &amp; Protect Recovery Balm, Light Nourishing Moisturizer, and SilkShield SPF (the handout also lists other mineral SPF for days 4–6).</li>
-      <li>A button-down shirt for your appointment, a clean towel or pillowcase, 2–3 pillows, and a hat for later recovery.</li>
-      <li>Extra Strength Tylenol and Benadryl, Claritin, or Zyrtec, if needed per the handout. If you have a history of cold sores, the handout says Skin Chalet will send a Valacyclovir/Valtrex prescription to your pharmacy.</li>
-      <li>Foundations Vitamins, then SunPowder as described in the handout.</li>
+      <li><strong>2 weeks before:</strong> Apply one pump of ALASTIN Nectar to your face twice daily after cleansing, before other skincare. Save the other products in your kit for after treatment.</li>
+      <li><strong>1 week before:</strong> Stop using retinol or tretinoin. You can start Foundations Vitamins if you choose.</li>
+      <li><strong>1 day before:</strong> If you have a history of cold sores, start Valacyclovir (Valtrex) as prescribed. Chloe will send the prescription to your pharmacy.</li>
+      <li><strong>2 hours before:</strong> Do not eat. Liquids are okay.</li>
+      <li><strong>At your appointment:</strong> Wear a button-down shirt and glasses instead of contacts.</li>
     </ul>
-    <p class="note">Before your appointment: the handout says to start Alastin Nectar twice daily two weeks before treatment and to avoid food for two hours before the appointment (liquids are okay). If prescribed for cold sore prevention, it says to start Valacyclovir/Valtrex the day before.</p>
   </section>
 
   <section aria-labelledby="calendar-title">
@@ -200,9 +215,9 @@
     }
     if (day === 1) {
       return {
-        guidance: `Stay indoors. The handout calls for 3–5 soaks today. If you need more solution, mix 1 teaspoon distilled white vinegar with 16 oz of distilled or purified water. ${keepMoist}`,
+        guidance: `Stay indoors. Do 3–5 vinegar soaks today. If you need more solution, call or text Chloe to confirm the mix for your treatment. ${keepMoist}`,
         tasks: [
-          { id: "cleanse-optional", text: "Optional: wash with Ultra Calm Cleansing Cream and clean fingertips, or wait until tomorrow." },
+          { id: "cleanse-optional", text: "Optional: wash with Ultra Calm Cleansing Cream and clean fingertips, including during a gentle shower. You can also wait until tomorrow." },
           ...sessions(count, "soak", `${soak} Follow with ALASTIN Nectar and a thick layer of Soothe & Protect Recovery Balm.`)
         ]
       };

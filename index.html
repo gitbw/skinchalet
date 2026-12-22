@@ -59,10 +59,14 @@
     .soak-count { justify-items: start; margin-bottom: .75rem; }
     [hidden] { display: none !important; }
     #tasks { list-style: none; padding: 0; margin: .5rem 0 0; }
-    #tasks li { border-top: 1px solid var(--line); }
-    #tasks label { display: flex; align-items: start; gap: .7rem; min-height: 2.75rem; padding: .65rem 0; cursor: pointer; }
+    #tasks li { display: flex; align-items: center; gap: .5rem; border-top: 1px solid var(--line); }
+    #tasks label { flex: 1; display: flex; align-items: start; gap: .7rem; min-height: 2.75rem; padding: .65rem 0; cursor: pointer; }
     #tasks input { flex: none; width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--accent); }
-    #tasks time { display: block; font-weight: 700; color: var(--accent); }
+    #tasks time { margin-inline-end: .4rem; font-size: .9rem; font-weight: 700; color: var(--accent); white-space: nowrap; }
+    #tasks button { flex: none; border: 0; color: var(--accent); font-size: .85rem; text-decoration: underline; }
+    dialog { width: min(28rem, calc(100% - 2rem)); padding: 1.25rem; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; }
+    dialog::backdrop { background: #35271f99; }
+    dialog form { margin-top: 1rem; }
     #supplies table { width: 100%; border-collapse: collapse; margin-bottom: 1rem; }
     #supplies th, #supplies td { padding: .55rem .5rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
     #supplies thead { background: var(--sand); }
@@ -169,6 +173,11 @@
     <p>Independent prototype for Skin Chalet.</p>
   </footer>
 </main>
+<dialog id="task-details" aria-labelledby="task-details-title" aria-describedby="task-details-text">
+  <h2 id="task-details-title"></h2>
+  <p id="task-details-text"></p>
+  <form method="dialog"><button class="primary" type="submit" autofocus>Close</button></form>
+</dialog>
 <main id="report-preview" hidden>
   <h1>UltraClear recovery report</h1>
   <p id="report-period"></p>
@@ -196,6 +205,9 @@
   const dayGuidance = document.querySelector("#day-guidance");
   const progress = document.querySelector("#progress");
   const taskList = document.querySelector("#tasks");
+  const taskDetails = document.querySelector("#task-details");
+  const taskDetailsTitle = document.querySelector("#task-details-title");
+  const taskDetailsText = document.querySelector("#task-details-text");
   const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: "full", timeZone: "UTC" });
   const timeFormat = new Intl.DateTimeFormat(undefined, {
     hour: "numeric", minute: "2-digit", timeZone: "UTC"
@@ -252,12 +264,16 @@
 
   const soak = "Do a vinegar soak for 5–10 minutes using cotton pads supplied by Skin Chalet.";
   const keepMoist = "Reapply Soothe & Protect Recovery Balm as needed to keep skin moist. Don’t rub, pick, peel, or scratch.";
-  const soakAsNeeded = { id: "soak-if-needed", text: "Used a vinegar soak as needed for peeling or flaking (optional log)." };
+  const towel = "Place a clean towel or pillowcase over your pillow to protect it.";
+  const cleanTowel = { id: "sleep", label: "Clean towel or pillowcase", details: towel };
+  const soakAsNeeded = { id: "soak-if-needed", label: "Vinegar soak (as needed)", details: `Optional: use a vinegar soak for peeling or flaking. ${soak}` };
 
-  function sessions(count, id, text) {
+  function sessions(count, id, label, details) {
     return Array.from({ length: count }, (_, index) => ({
       id: `${id}-${index + 1}`,
-      text: `${index + 1}. ${text}`,
+      label,
+      details,
+      number: index + 1,
       fraction: index / (count - 1)
     }));
   }
@@ -267,9 +283,9 @@
       return {
         guidance: "Wash your hands before touching your face. Keep clothing that touches your face clean, avoid direct contact with pets, and use only products provided by Skin Chalet. No ice and no picking, peeling, rubbing, or scratching. Drink plenty of water and eat protein during the first week.",
         tasks: [
-          { id: "soak", text: soak },
-          { id: "balm", text: "Reapply Soothe & Protect Recovery Balm as needed." },
-          { id: "sleep", text: "Use a clean towel or pillowcase and elevate your head on 2–3 pillows for sleep." }
+          { id: "soak", label: "Vinegar soak", details: soak },
+          { id: "balm", label: "Recovery Balm (as needed)", details: "Reapply Soothe & Protect Recovery Balm as needed to keep skin moist." },
+          { ...cleanTowel, details: `${towel} Elevate your head on 2–3 pillows for sleep.` }
         ]
       };
     }
@@ -277,31 +293,37 @@
       return {
         guidance: `Stay indoors. Do 3–5 vinegar soaks today. If you need more solution, mix 1 teaspoon of distilled white vinegar with 16 oz of distilled or purified water. Use ½ teaspoon per 16 oz only if Skin Chalet gave you that instruction for your treatment. ${keepMoist}`,
         tasks: [
-          { id: "cleanse-optional", text: "Optional: wash with Ultra Calm Cleansing Cream and clean fingertips, including during a gentle shower. You can also wait until tomorrow." },
-          ...sessions(count, "soak", `${soak} Follow with ALASTIN Nectar and a thick layer of Soothe & Protect Recovery Balm.`)
+          { id: "cleanse-optional", label: "Gentle cleanse (optional)", details: "Wash with Ultra Calm Cleansing Cream and clean fingertips, including during a gentle shower. You can also wait until tomorrow." },
+          ...sessions(count, "soak", "Vinegar soak + Nectar & Balm", `${soak} Follow with ALASTIN Nectar and a thick layer of Soothe & Protect Recovery Balm.`),
+          cleanTowel
         ]
       };
     }
     if (day <= 3) {
       return {
         guidance: `Avoid being outside and reapply sunscreen every 2 hours. If showering, avoid hot water and facial contact with soap or shampoo. ${keepMoist}`,
-        tasks: sessions(3, "wash-soak", `Wash with Ultra Calm Cleansing Cream and clean fingertips (no washcloth). ${soak} Follow with ALASTIN Nectar, SilkShield SPF, and a thick layer of Soothe & Protect Recovery Balm.`)
+        tasks: [
+          ...sessions(3, "wash-soak", "Cleanse, soak + Nectar / SPF / Balm", `Wash with Ultra Calm Cleansing Cream and clean fingertips (no washcloth). ${soak} Follow with ALASTIN Nectar, SilkShield SPF, and a thick layer of Soothe & Protect Recovery Balm.`),
+          cleanTowel
+        ]
       };
     }
     if (day <= 6) {
       return {
         guidance: "Reapply sunscreen every 2 hours, wear a hat, and limit time outside. Use Soothe & Protect Recovery Balm if needed. You may wear makeup and exercise as tolerated.",
         tasks: [
-          ...sessions(2, "routine", "Use Ultra Calm Cleansing Cream, Nectar, Light Nourishing Moisturizer, and SilkShield SPF or another mineral SPF."),
-          soakAsNeeded
+          ...sessions(2, "routine", "Skincare routine", "Use Ultra Calm Cleansing Cream, Nectar, Light Nourishing Moisturizer, and SilkShield SPF or another mineral SPF."),
+          soakAsNeeded,
+          cleanTowel
         ]
       };
     }
     return {
       guidance: "Reapply sunscreen every 2 hours and wear a hat. Stay out of direct sunlight for the first month after treatment. You may resume your regular skincare routine; if a product burns, wait another week and try again.",
       tasks: [
-        ...sessions(2, "nectar", "Use ALASTIN Nectar, if you haven’t finished it."),
-        { id: "vitamins", text: "Continue Foundations Vitamins until finished, then switch to SunPowder." }
+        ...sessions(2, "nectar", "ALASTIN Nectar", "Use ALASTIN Nectar, if you haven’t finished it."),
+        { id: "vitamins", label: "Foundations Vitamins / SunPowder", details: "Continue Foundations Vitamins until finished, then switch to SunPowder." },
+        cleanTowel
       ]
     };
   }
@@ -345,6 +367,8 @@
       const label = document.createElement("label");
       const box = document.createElement("input");
       const description = document.createElement("span");
+      const detailsButton = document.createElement("button");
+      const taskName = task.number ? `${task.label} · session ${task.number}` : task.label;
       box.type = "checkbox";
       box.checked = checked[task.id] === true;
       box.addEventListener("change", () => {
@@ -357,11 +381,20 @@
         const at = Math.round(wake + (last - wake) * task.fraction);
         time.dateTime = new Date(at * 60000).toISOString().slice(11, 16);
         time.textContent = timeFormat.format(at * 60000);
-        description.append(time);
+        description.append(time, " ");
       }
-      description.append(task.text);
+      description.append(hasValidHours ? task.label : taskName);
+      detailsButton.type = "button";
+      detailsButton.textContent = "Details";
+      detailsButton.setAttribute("aria-label", `Details: ${taskName}`);
+      detailsButton.setAttribute("aria-haspopup", "dialog");
+      detailsButton.addEventListener("click", () => {
+        taskDetailsTitle.textContent = taskName;
+        taskDetailsText.textContent = task.details;
+        taskDetails.showModal();
+      });
       label.append(box, description);
-      item.append(label);
+      item.append(label, detailsButton);
       taskList.append(item);
     }
     updateProgress();
@@ -510,10 +543,18 @@
     summary.textContent = `${finished.length} of ${tasks.length} checklist boxes checked`;
     entry.append(heading, summary);
     if (finished.length) {
+      const groups = new Map();
+      for (const task of tasks) {
+        const group = groups.get(task.label) ?? { total: 0, done: 0 };
+        group.total++;
+        if (checked[task.id] === true) group.done++;
+        groups.set(task.label, group);
+      }
       const list = document.createElement("ul");
-      for (const task of finished) {
+      for (const [label, group] of groups) {
+        if (!group.done) continue;
         const item = document.createElement("li");
-        item.textContent = task.text;
+        item.textContent = group.total > 1 ? `${label} — ${group.done} of ${group.total}` : label;
         list.append(item);
       }
       entry.append(list);
